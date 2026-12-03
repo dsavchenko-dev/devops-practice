@@ -217,5 +217,7 @@ $("prun").onclick=function(){prun(0)};$("pfail").onclick=function(){prun(1)};pdr
 // ---- reveal
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{threshold:.1});
 document.querySelectorAll(".rv").forEach(function(e){io.observe(e)});$("yr").textContent=new Date().getFullYear();
- <script src="./devops-background.js" defer></script>
-</script></body></html>
+</script>
+<script src="./devops-background.js" defer></script>
+</body>
+</html>
