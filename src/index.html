@@ -10,9 +10,6 @@
 body{font:400 14px/1.65 "JetBrains Mono",ui-monospace,monospace;background:var(--bg);color:var(--ink);overflow-x:hidden}
 h1,h2,h3{font-family:"Syne",sans-serif;letter-spacing:-.02em}a{color:inherit;text-decoration:none}
 .wrap{max-width:1080px;margin:0 auto;padding:0 24px}
-.blobs{position:fixed;inset:0;z-index:-1;overflow:hidden}.blobs i{position:absolute;border-radius:50%;filter:blur(70px);opacity:.5;animation:d 18s ease-in-out infinite alternate}
-.blobs i:nth-child(1){width:420px;height:420px;background:#bcd3fb;top:-120px;right:-80px}.blobs i:nth-child(2){width:380px;height:380px;background:#a5eaf5;bottom:-120px;left:-100px;animation-delay:-6s}
-@keyframes d{to{transform:translate(40px,30px) scale(1.1)}}
 nav{display:flex;justify-content:space-between;align-items:center;padding:22px 0;font-size:13px}nav b span{color:var(--or)}
 nav ul{display:flex;gap:20px;list-style:none;flex-wrap:wrap}nav ul a{color:var(--muted)}nav ul a:hover{color:var(--or)}
 section{padding:52px 0}.lab{font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--or);margin-bottom:8px}
@@ -63,17 +60,91 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:40px 0}
 .rv{opacity:0;transform:translateY(22px);transition:.7s}.rv.in{opacity:1;transform:none}
 @media(max-width:820px){.hero,.two,.g3,.res{grid-template-columns:1fr}.dr{grid-template-columns:1fr}.flow{height:30px;width:4px;margin:auto}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* The pipeline draws on a decorative layer beneath the section heading. */
+body { isolation: isolate; }
+.site-background {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at top right, #e0ebfb 0, transparent 52%),
+    radial-gradient(ellipse at bottom left, #dff3f8 0, transparent 51%);
+}
+.pipeline-heading { position: relative; isolation: isolate; padding-bottom: 52px; }
+.pipeline-heading .sub { margin-bottom: 0; }
+.pipeline-background {
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  inset: auto 0 8px;
+  height: 35px;
+  color: #2563eb;
+  --flow-x: 3%;
+  --flow-y: 68%;
+  --flow-distance: 0;
+}
+.pipeline-background svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.pipeline-route, .pipeline-progress {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+.pipeline-route { stroke: #7199cb; stroke-width: 1.5; opacity: .48; }
+.pipeline-progress {
+  stroke: currentColor;
+  stroke-width: 2.5;
+  stroke-dasharray: 100 100;
+  stroke-dashoffset: calc(100 - var(--flow-distance));
+  transition: stroke-dashoffset .72s linear, color .2s;
+}
+.pipeline-node, .pipeline-signal {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+}
+.pipeline-node {
+  left: var(--x);
+  top: var(--y);
+  width: 8px;
+  height: 8px;
+  border: 1px solid #91aed2;
+  background: #f2f7fe;
+}
+.pipeline-node:last-of-type { width: 12px; height: 12px; }
+.pipeline-signal {
+  left: var(--flow-x);
+  top: var(--flow-y);
+  width: 9px;
+  height: 9px;
+  background: currentColor;
+  box-shadow: 0 0 0 4px color-mix(in srgb, currentColor 17%, transparent);
+  transition: left .72s linear, top .72s linear, opacity .2s, color .2s;
+}
+.pipeline-background[data-state="idle"] .pipeline-signal,
+.pipeline-background[data-state="ready"] .pipeline-signal { opacity: 0; }
+.pipeline-background[data-state="idle"] .pipeline-progress,
+.pipeline-background[data-state="ready"] .pipeline-progress { visibility: hidden; }
+.pipeline-background[data-state="idle"] .pipeline-signal,
+.pipeline-background[data-state="ready"] .pipeline-signal,
+.pipeline-background[data-state="idle"] .pipeline-progress,
+.pipeline-background[data-state="ready"] .pipeline-progress { transition: none; }
+.pipeline-background[data-state="failed"] { color: #bc3547; }
+.pipeline-background[data-state="deployed"] { color: #008067; }
+@media (prefers-reduced-motion: reduce) {
+  .pipeline-background .pipeline-signal, .pipeline-background .pipeline-progress { transition: none; }
+}
 </style></head><body>
-<div class="blobs"><i></i><i></i></div>
+<div class="site-background" aria-hidden="true"></div>
 <div class="wrap">
 <nav><b>dmytro<span>@</span>infra:~$</b><ul><li><a href="#pipeline">CI/CD</a></li><li><a href="#iac">IaC</a></li><li><a href="#cloud">Cloud</a></li><li><a href="#dr">DR</a></li><li><a href="#skills">Skills</a></li><li><a href="#exp">Experience</a></li><li><a href="#contact">Contact</a></li></ul></nav>
-
 <header class="hero">
  <div>
   <div class="badge"><i></i>Open to remote roles</div>
   <div class="sun"><h1>Dmytro<br><em>Savchenko</em></h1>
   <p class="role">Infrastructure Engineer / DevOps Engineer</p>
-  <p class="lead">4.5+ years building Linux infrastructure that stays up. IaC, CI/CD, containers, AWS &amp; GCP and cross-datacenter Disaster Recovery. Try the terminal →</p></div>
+  <p class="lead">5+ years building Linux infrastructure that stays up. IaC, CI/CD, containers, AWS &amp; GCP and cross-datacenter Disaster Recovery. Try the terminal →</p></div>
   <div class="btns"><a class="btn pri" href="#contact">Get in touch</a><a class="btn" href="#iac">Play with IaC</a></div>
  </div>
  <div class="term"><div class="tb"><b></b><b></b><b></b><span>interactive shell</span></div>
@@ -81,28 +152,38 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:40px 0}
   <div class="ti"><span class="pr">❯</span><input id="ti" autocomplete="off" spellcheck="false" placeholder="type a command..." aria-label="terminal input"></div>
   <div class="hint" id="hint"></div></div>
 </header>
-
-<section id="pipeline" class="rv"><div class="lab">CI/CD</div><h2>From commit to production</h2>
+<section id="pipeline" class="rv"><div class="pipeline-heading"><div class="lab">CI/CD</div><h2>From commit to production</h2>
  <p class="sub">A change travels through the same tools I use every day. Run it, break it, or click any stage.</p>
+  <div id="pipeline-background" class="pipeline-background" data-state="idle" aria-hidden="true">
+   <svg viewBox="0 0 100 100" preserveAspectRatio="none" focusable="false">
+    <path class="pipeline-route" d="M3 68H21L39 28H58L76 68H97"/>
+    <path class="pipeline-progress" d="M3 68H21L39 28H58L76 68H97" pathLength="100"/>
+   </svg>
+   <span class="pipeline-node" data-x="3" data-y="68" style="--x:3%;--y:68%"></span>
+   <span class="pipeline-node" data-x="21" data-y="68" style="--x:21%;--y:68%"></span>
+   <span class="pipeline-node" data-x="39" data-y="28" style="--x:39%;--y:28%"></span>
+   <span class="pipeline-node" data-x="58" data-y="28" style="--x:58%;--y:28%"></span>
+   <span class="pipeline-node" data-x="76" data-y="68" style="--x:76%;--y:68%"></span>
+   <span class="pipeline-node" data-x="97" data-y="68" style="--x:97%;--y:68%"></span>
+   <i class="pipeline-signal"></i>
+  </div>
+ </div>
  <div class="card"><div class="plw"><div class="plin"><div class="track"><b id="pf"></b><i id="pp"></i></div><div class="pl" id="pl"></div></div></div>
   <div class="pllog" id="plog">Press ▶ Run pipeline, or click a stage.</div>
   <div class="row"><span class="note">Tip: "Break tests" shows a failed pipeline stopping before deploy.</span><span><button class="btn pri" id="prun">▶ Run pipeline</button> <button class="btn" id="pfail">🧪 Break tests</button></span></div></div>
 </section>
-
 <section id="iac" class="rv"><div class="lab">Infrastructure as Code</div><h2>One goal, four tools</h2>
  <p class="sub">The same task — "web server with nginx" — in each config-management / IaC tool. Pick one and hit Run.</p>
  <div class="card"><div class="tabs" id="itabs"></div>
   <div class="two"><pre id="icode"></pre><div class="out" id="iout">Press ▶ Run</div></div>
   <div class="row"><span class="note" id="inote"></span><button class="btn pri" id="irun">▶ Run</button></div></div>
 </section>
-
 <section id="cloud" class="rv"><div class="lab">Cloud</div><h2>AWS &amp; GCP</h2>
  <p class="sub">Switch provider and harden the storage bucket: flip the settings and watch the security score.</p>
  <div class="card"><div class="tabs" id="ctabs"></div><div class="res" id="cres"></div>
   <div class="two"><div><b id="bname"></b><div id="tgs"></div></div>
    <div><div class="note">Bucket security score</div><div class="score" id="sc">0%</div><div class="bar"><i id="sb"></i></div><div class="note" id="sm"></div></div></div></div>
 </section>
-
 <section id="dr" class="rv"><div class="lab">Disaster Recovery</div><h2>Cross-DC failover</h2>
  <p class="sub">I designed and tested a two-datacenter DR plan. Break a DC and see traffic move.</p>
  <div class="card"><div class="dr"><div class="dc" id="d1"><b>DC-1</b><small>primary · DB master</small><span id="s1">● serving traffic</span></div>
@@ -110,7 +191,6 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:40px 0}
   <div class="dc" id="d2"><b>DC-2</b><small>standby · DB replica</small><span id="s2">● replicating</span></div></div>
   <div class="row"><span class="note" id="dlog">All systems healthy.</span><span><button class="btn" id="kill">💥 Kill DC-1</button> <button class="btn" id="heal">♻ Restore</button></span></div></div>
 </section>
-
 <section id="skills" class="rv"><div class="lab">Skills</div><h2>Toolbox</h2>
  <div class="g3">
   <div class="card"><h3>☁️ Cloud &amp; IaC</h3><div class="tags"><span class="tag">AWS</span><span class="tag">GCP</span><span class="tag">S3 / GCS</span><span class="tag">Terraform</span><span class="tag">Ansible</span><span class="tag">Puppet</span><span class="tag">Chef</span><span class="tag">Cloudflare</span></div></div>
@@ -121,7 +201,6 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:40px 0}
   <div class="card"><h3>✉️ Email &amp; AI</h3><div class="tags"><span class="tag">Postfix</span><span class="tag">Dovecot</span><span class="tag">Zimbra</span><span class="tag">SPF/DKIM/DMARC</span><span class="tag">Claude Code</span></div></div>
  </div>
 </section>
-
 <section id="exp" class="rv"><div class="lab">Experience</div><h2>Where I've worked</h2>
  <div class="card job"><div class="w">Sep 2025 – Oct 2026 · Cherkasy, Ukraine</div><h3>DevOps Engineer · Requestum</h3><ul>
   <li>Production Linux and AWS/GCP environments with high availability and fast failovers.</li>
@@ -136,7 +215,6 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:40px 0}
   <li>Hospital networks, routers, switches, firewalls; security policies for sensitive medical data.</li></ul></div>
  <p class="edu">🎓 BA Telecommunications — National Aviation University · Linux &amp; Network Administration — PortaOne, 2022</p>
 </section>
-
 <section id="projects" class="rv"><div class="lab">Projects</div><h2>My DevOps sandbox</h2>
  <div class="g3">
   <a class="card proj" href="https://github.com/dsavchenko-dev/devops-practice/tree/main/ansible" target="_blank" rel="noopener"><h3>Ansible playbooks</h3> <span class="st">In progress</span><p>Hardening, sshd drop-in config with validation, journald limits and more.</p><span class="go">Browse code →</span></a>
@@ -144,7 +222,6 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:40px 0}
   <a class="card proj" href="https://github.com/dsavchenko-dev/devops-practice" target="_blank" rel="noopener"><h3>Full repository</h3> <span class="st">Open</span><p>Every commit shows what I am learning and building.</p><span class="go">Open GitHub →</span></a>
  </div>
 </section>
-
 <section id="contact" class="rv"><div class="lab">Contact</div><h2>Let's work together</h2>
  <div class="btns"><a class="btn pri" href="mailto:savchenkod19@gmail.com">✉️ savchenkod19@gmail.com</a><a class="btn" href="https://www.linkedin.com/in/dmytro-savchenko-devops" target="_blank" rel="noopener">LinkedIn</a><a class="btn" href="https://github.com/dsavchenko-dev" target="_blank" rel="noopener">GitHub</a></div>
  <p class="note" style="margin-top:18px">Based in Cherkasy, Ukraine 🇺🇦</p>
@@ -201,23 +278,42 @@ function dr(dead){$("d1").className="dc"+(dead?" dead":"");$("s1").textContent=d
  $("dlog").textContent=dead?"DC-1 down → DB replica promoted, traffic switched to DC-2. Zero manual steps.":"All systems healthy.";
  $("fl").style.transform=dead?"scaleX(-1)":""}
 $("kill").onclick=function(){dr(1)};$("heal").onclick=function(){dr(0)};
-
 // ---- pipeline
 var PL=[["🌿","Git","push to main","git push → webhook fires, pipeline starts."],["⚙️","Actions","lint & test","GitHub Actions runs linters and tests on every push."],["🐳","Docker","build image","Image built, tagged and pushed to the registry."],["🏗️","Terraform","plan & apply","Terraform plans and creates cloud resources (buckets, VMs, networks)."],["📜","Ansible","configure","Ansible playbooks configure servers, secrets via Vault."],["☁️","AWS / GCP","deploy","Docker Swarm rolls out the new version, zero downtime."],["📈","Prometheus","monitor","Prometheus + Grafana watch metrics and alert on problems."]];
 var pt=null,pbusy=false;
+const pipelineBackground = $("pipeline-background");
+const backgroundNodes = Array.from(pipelineBackground.querySelectorAll(".pipeline-node"), node => ({
+  x: Number(node.dataset.x),
+  y: Number(node.dataset.y)
+}));
+const backgroundLengths = [0];
+for (let index = 1; index < backgroundNodes.length; index += 1) {
+  const previous = backgroundNodes[index - 1];
+  const current = backgroundNodes[index];
+  backgroundLengths.push(backgroundLengths[index - 1] + Math.hypot(current.x - previous.x, current.y - previous.y));
+}
+
+function showPipelineBackground(stage, state) {
+  const nodeIndex = Math.min(stage, backgroundNodes.length - 1);
+  const point = backgroundNodes[nodeIndex];
+  const distance = 100 * backgroundLengths[nodeIndex] / backgroundLengths.at(-1);
+  pipelineBackground.style.setProperty("--flow-x", point.x + "%");
+  pipelineBackground.style.setProperty("--flow-y", point.y + "%");
+  pipelineBackground.style.setProperty("--flow-distance", String(distance));
+  pipelineBackground.dataset.state = state;
+}
 function pdraw(pos,bad){var el=$("pl").children;for(var i=0;i<el.length;i++)el[i].className="stg"+(bad&&i===pos?" bad":i<pos?" done":i===pos?" on":"");
  var p=pos<0?0:(pos+.5)/7*100;$("pp").style.left=p+"%";$("pf").style.width=p+"%";$("pp").style.background=bad?"#ef4444":""}
 PL.forEach(function(x,i){var b=document.createElement("button");b.className="stg";b.innerHTML='<span class="ic">'+x[0]+'</span><b>'+x[1]+'</b><small>'+x[2]+'</small>';
  b.onclick=function(){if(pbusy)return;pdraw(i);$("plog").textContent=x[1]+" — "+x[3]}; $("pl").appendChild(b)});
-function prun(fail){if(pbusy)return;pbusy=true;var i=-1;$("plog").textContent="";pdraw(-1);
- pt=setInterval(function(){i++;if(i>=PL.length){clearInterval(pt);pbusy=false;pdraw(PL.length);$("plog").textContent+="\n✔ Release live. All checks green.";return}
-  if(fail&&i===1){clearInterval(pt);pbusy=false;pdraw(1,1);$("plog").textContent+="✖ Tests failed → pipeline stopped. Nothing was deployed, production is safe.";return}
-  pdraw(i);$("plog").textContent+="▸ "+PL[i][1]+": "+PL[i][3]+"\n"},1000)}
+function prun(fail){if(pbusy)return;pbusy=true;var i=-1;$("plog").textContent="";pdraw(-1);showPipelineBackground(0,"ready");
+ pt=setInterval(function(){i++;if(i>=PL.length){clearInterval(pt);pbusy=false;pdraw(PL.length);showPipelineBackground(PL.length,"deployed");$("plog").textContent+="\n✔ Release live. All checks green.";return}
+  if(fail&&i===1){clearInterval(pt);pbusy=false;pdraw(1,1);showPipelineBackground(1,"failed");$("plog").textContent+="✖ Tests failed → pipeline stopped. Nothing was deployed, production is safe.";return}
+  pdraw(i);showPipelineBackground(i,i>=5?"deployed":"running");$("plog").textContent+="▸ "+PL[i][1]+": "+PL[i][3]+"\n"},1000)}
 $("prun").onclick=function(){prun(0)};$("pfail").onclick=function(){prun(1)};pdraw(-1);
 // ---- reveal
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{threshold:.1});
 document.querySelectorAll(".rv").forEach(function(e){io.observe(e)});$("yr").textContent=new Date().getFullYear();
 </script>
-<script src="./devops-background.js" defer></script>
 </body>
 </html>
