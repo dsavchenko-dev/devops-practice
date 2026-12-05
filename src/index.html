@@ -1,223 +1,271 @@
-<!DOCTYPE html>
-<html lang="en"><head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Dmytro Savchenko — Infrastructure & DevOps Engineer</title>
-<meta name="description" content="Infrastructure & DevOps Engineer. AWS, GCP, Terraform, Ansible, Docker Swarm, cross-DC Disaster Recovery. Open to remote roles.">
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dmytro Savchenko — Infrastructure &amp; DevOps Engineer</title>
+<meta name="description" content="Dmytro Savchenko, Infrastructure and DevOps Engineer. Linux, AWS, GCP, infrastructure automation, and disaster recovery.">
+<style>body { margin:0 } html { scroll-behavior:smooth } @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto } }</style>
 <style>
-:root{--bg:#f5f8fc;--paper:#fff;--ink:#0f172a;--muted:#5b6b82;--line:#dde6f1;--or:#2563eb;--ors:#e8f0fe;--teal:#10b981;--tls:#e7f9f1;--r:16px}
-*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
-body{font:400 14px/1.65 "JetBrains Mono",ui-monospace,monospace;background:var(--bg);color:var(--ink);overflow-x:hidden}
-h1,h2,h3{font-family:"Syne",sans-serif;letter-spacing:-.02em}a{color:inherit;text-decoration:none}
-.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
-.blobs{position:fixed;inset:0;z-index:-1;overflow:hidden}.blobs i{position:absolute;border-radius:50%;filter:blur(70px);opacity:.5;animation:d 18s ease-in-out infinite alternate}
-.blobs i:nth-child(1){width:420px;height:420px;background:#bcd3fb;top:-120px;right:-80px}.blobs i:nth-child(2){width:380px;height:380px;background:#a5eaf5;bottom:-120px;left:-100px;animation-delay:-6s}
-@keyframes d{to{transform:translate(40px,30px) scale(1.1)}}
-nav{display:flex;justify-content:space-between;align-items:center;padding:22px 0;font-size:13px}nav b span{color:var(--or)}
-nav ul{display:flex;gap:20px;list-style:none;flex-wrap:wrap}nav ul a{color:var(--muted)}nav ul a:hover{color:var(--or)}
-section{padding:52px 0}.lab{font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--or);margin-bottom:8px}
-h2{font-size:clamp(26px,4vw,36px);margin-bottom:10px}.sub{color:var(--muted);margin-bottom:24px;max-width:640px}
-.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:24px;box-shadow:0 8px 24px rgba(15,23,42,.05)}
-.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:36px;align-items:center;padding-top:30px}
-.sun{padding:28px 30px;border-radius:24px;margin-bottom:22px;background:linear-gradient(135deg,#ffd37a 0%,#ffb454 38%,#f58f3a 72%,#d9702a 100%);background:linear-gradient(135deg,rgba(255,211,122,.55),rgba(255,180,84,.5) 40%,rgba(245,143,58,.5) 75%,rgba(217,112,42,.5));box-shadow:0 18px 40px rgba(217,112,42,.15)}.sun .lead{margin-bottom:0}.sun h1{margin-bottom:12px}
-.plw{overflow-x:auto;padding-bottom:6px}.plin{min-width:680px}
-.track{position:relative;height:6px;background:var(--line);border-radius:9px;margin:6px 0 20px}.track b{position:absolute;left:0;top:0;height:100%;width:0;background:linear-gradient(90deg,var(--or),var(--teal));border-radius:9px;transition:width .8s ease}
-.track i{position:absolute;top:-7px;left:0;width:20px;height:20px;margin-left:-10px;border-radius:50%;background:var(--or);box-shadow:0 0 0 6px rgba(37,99,235,.18);transition:left .8s ease,background .3s}
-.pl{display:grid;grid-template-columns:repeat(7,1fr);gap:8px}.stg{text-align:center;padding:14px 4px;border:1px solid var(--line);border-radius:14px;background:var(--paper);cursor:pointer;transition:.3s;font:inherit;color:var(--ink)}
-.stg .ic{font-size:24px;display:block}.stg b{display:block;font:700 13px Syne;margin-top:4px}.stg small{display:block;color:var(--muted);font-size:10.5px}
-.stg:hover{border-color:var(--or)}.stg.on{border-color:var(--or);background:var(--ors);transform:translateY(-6px);box-shadow:0 12px 22px rgba(37,99,235,.15)}.stg.done{border-color:var(--teal);background:var(--tls)}.stg.bad{border-color:#ef4444;background:#fee2e2}
-.pllog{margin-top:16px;padding:14px 16px;border-radius:12px;background:var(--ink);color:#d9e2f2;font-size:12.5px;min-height:70px;white-space:pre-wrap}
-.badge{display:inline-flex;gap:8px;align-items:center;font-size:12px;padding:6px 14px;border-radius:99px;background:var(--tls);color:#047857;margin-bottom:18px}
-.badge i{width:8px;height:8px;border-radius:50%;background:var(--teal);animation:p 1.6s infinite}@keyframes p{to{box-shadow:0 0 0 10px transparent}}
-.badge i{box-shadow:0 0 0 0 rgba(16,185,129,.6)}
-.hero h1{font-size:clamp(40px,6.5vw,70px);line-height:1.03;margin-bottom:12px}.hero h1 em{font-style:normal;background:linear-gradient(90deg,var(--or),#06b6d4 55%,var(--teal));-webkit-background-clip:text;background-clip:text;color:transparent}
-.role{font-weight:600;color:var(--or);margin-bottom:12px}.lead{color:var(--muted);max-width:500px;margin-bottom:24px}
-.btns{display:flex;gap:10px;flex-wrap:wrap}.btn{padding:11px 18px;border-radius:12px;border:1px solid var(--line);background:var(--paper);font:inherit;cursor:pointer;transition:.2s;color:var(--ink)}
-.btn:hover{transform:translateY(-2px);border-color:var(--or);box-shadow:0 8px 18px rgba(37,99,235,.15)}.btn.pri{background:var(--or);border-color:var(--or);color:#fff}
-.term{background:var(--ink);color:#d9e2f2;border-radius:var(--r);box-shadow:0 22px 44px rgba(15,23,42,.25);overflow:hidden;font-size:12.5px}
-.tb{display:flex;gap:7px;padding:11px 14px;background:#1b2740;align-items:center}.tb b{width:11px;height:11px;border-radius:50%}.tb b:nth-child(1){background:#ff5f57}.tb b:nth-child(2){background:#febc2e}.tb b:nth-child(3){background:#28c840}.tb span{margin-left:8px;color:#8ea0c4;font-size:11px}
-.tt{padding:14px 16px;height:230px;overflow-y:auto}.tt div{white-space:pre-wrap;word-break:break-word}.pr{color:#67e8f9}.ok{color:#5eead4}.dm{color:#8ea0c4}.er{color:#fca5a5}
-.ti{display:flex;gap:8px;padding:0 16px 14px}.ti input{flex:1;background:transparent;border:0;outline:0;color:#fff;font:inherit}
-.hint{display:flex;gap:6px;flex-wrap:wrap;padding:0 16px 14px}.hint button{background:#1b2740;border:0;color:#cbd5e8;border-radius:8px;padding:3px 9px;font:inherit;font-size:11px;cursor:pointer}.hint button:hover{background:var(--or);color:#fff}
-.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}.tab{padding:8px 16px;border-radius:99px;border:1px solid var(--line);background:var(--paper);font:inherit;cursor:pointer;color:var(--muted);transition:.2s}
-.tab.on{background:var(--ink);color:#fff;border-color:var(--ink)}.tab:hover:not(.on){border-color:var(--or);color:var(--or)}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-pre{background:var(--ink);color:#d9e2f2;border-radius:12px;padding:16px;font-size:12px;overflow-x:auto;min-height:190px;line-height:1.55}.k{color:#67e8f9}.s{color:#5eead4}.c{color:#8ea0c4}
-.out{background:#0b1220;color:#d9e2f2;border-radius:12px;padding:16px;font-size:12px;min-height:190px;white-space:pre-wrap}
-.row{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:12px;flex-wrap:wrap}.note{font-size:12px;color:var(--muted)}
-.res{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:16px}
-.rc{padding:14px;border:1px solid var(--line);border-radius:12px;background:var(--paper);transition:.2s;cursor:default}.rc:hover{transform:translateY(-3px);border-color:var(--teal)}
-.rc b{display:block;font-family:"Syne";font-size:15px}.rc span{font-size:12px;color:var(--muted)}.rc .ic{font-size:20px}
-.tg{display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px dashed var(--line)}.sw{width:42px;height:24px;border-radius:99px;background:#cbd5e1;position:relative;cursor:pointer;border:0;transition:.2s}
-.sw::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:.2s}.sw.on{background:var(--teal)}.sw.on::after{left:21px}
-.score{font:700 40px "Syne"}.bar{height:8px;background:var(--line);border-radius:9px;overflow:hidden;margin:8px 0}.bar i{display:block;height:100%;background:var(--teal);transition:.4s;width:0}
-.dr{display:grid;grid-template-columns:1fr 90px 1fr;gap:10px;align-items:center;text-align:center}
-.dc{padding:18px;border-radius:14px;border:2px solid var(--teal);background:var(--tls);transition:.4s}.dc.dead{border-color:#ef4444;background:#fee2e2;opacity:.7}.dc b{font-family:"Syne";font-size:18px;display:block}
-.dc small{display:block;color:var(--muted)}.users{font-size:26px}.flow{height:4px;background:repeating-linear-gradient(90deg,var(--or) 0 8px,transparent 8px 16px);animation:fl .6s linear infinite}@keyframes fl{to{background-position:16px 0}}
-.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.tag{font-size:12px;padding:4px 10px;border-radius:99px;background:var(--ors);color:#1d4ed8;transition:.2s}.tag:hover{background:var(--or);color:#fff;transform:translateY(-2px)}
-.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.g3 h3{font-size:17px}
-.job{margin-bottom:14px}.job .w{font-size:12px;color:var(--teal);font-weight:600}.job ul{margin:10px 0 0 18px;color:var(--muted);font-size:13px}
-.edu{margin-top:14px;color:var(--muted);font-size:13px}.proj{display:block;transition:.2s}.proj:hover{transform:translateY(-4px);border-color:var(--or)}.proj p{color:var(--muted);font-size:13px;margin:8px 0}
-.st{font-size:11px;padding:2px 9px;border-radius:99px;background:var(--tls);color:#047857}.go{color:var(--or);font-weight:600}
-footer{text-align:center;color:var(--muted);font-size:12px;padding:40px 0}
-.rv{opacity:0;transform:translateY(22px);transition:.7s}.rv.in{opacity:1;transform:none}
-@media(max-width:820px){.hero,.two,.g3,.res{grid-template-columns:1fr}.dr{grid-template-columns:1fr}.flow{height:30px;width:4px;margin:auto}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-</style></head><body>
-<div class="blobs"><i></i><i></i></div>
-<div class="wrap">
-<nav><b>dmytro<span>@</span>infra:~$</b><ul><li><a href="#pipeline">CI/CD</a></li><li><a href="#iac">IaC</a></li><li><a href="#cloud">Cloud</a></li><li><a href="#dr">DR</a></li><li><a href="#skills">Skills</a></li><li><a href="#exp">Experience</a></li><li><a href="#contact">Contact</a></li></ul></nav>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap');
+#ds-portfolio {
+  --paper:#f6efe3; --ink:#211b16; --quiet:#5f5146; --orange:#ff663e; --rust:#a5371e;
+  --line:#d9cbb9; --sand:#efe2d1; --mono:"JetBrains Mono", monospace; --serif:"Instrument Serif",Georgia,serif;
+  color-scheme:light; container-type:inline-size; background:var(--paper); color:var(--ink);
+  font:400 15px/1.6 "DM Sans",system-ui,sans-serif; text-align:left;
+}
+#ds-portfolio *, #ds-portfolio *::before, #ds-portfolio *::after { box-sizing:border-box }
+#ds-portfolio h1, #ds-portfolio h2, #ds-portfolio h3, #ds-portfolio p { margin:0; color:inherit }
+#ds-portfolio a { color:inherit; text-decoration:none }
+#ds-portfolio button { font:inherit }
+#ds-portfolio :is(a,button):focus-visible { outline:2px solid var(--rust); outline-offset:4px }
+#ds-portfolio .ds-wrap { width:min(100% - 72px, 900px); margin-inline:auto }
+#ds-portfolio .ds-nav, #ds-portfolio .ds-navlinks { display:flex; align-items:center; gap:22px; flex-wrap:wrap }
+#ds-portfolio .ds-nav { min-height:66px; justify-content:space-between; padding-block:9px }
+#ds-portfolio .ds-logo { font:500 16px/1.4 var(--mono); letter-spacing:-.06em }
+#ds-portfolio .ds-logo span { color:var(--rust) }
+#ds-portfolio .ds-navlinks { padding-right:62px; gap:19px; font-size:13px; font-weight:700 }
+#ds-portfolio .ds-navlinks a:hover, #ds-portfolio footer a:hover { text-decoration:underline; text-underline-offset:5px }
+#ds-portfolio .ds-strip { position:relative; background:var(--ink); color:var(--paper); overflow:hidden; padding:5px 0 6px }
+#ds-portfolio .ds-track { display:flex; width:max-content; animation:ds-marquee 35s linear infinite }
+#ds-portfolio .ds-track span { flex:none; display:flex; align-items:center; gap:22px; padding-right:22px; white-space:nowrap; font:italic 23px/1.4 var(--serif) }
+#ds-portfolio .ds-track b { color:var(--orange); font:400 17px/1 var(--mono) }
+#ds-portfolio .ds-strip:hover .ds-track, #ds-portfolio .ds-strip[data-paused] .ds-track { animation-play-state:paused }
+#ds-portfolio .ds-pause { position:absolute; inset:0 0 0 auto; width:46px; color:var(--paper); background:var(--ink); border:0; border-left:1px solid #63564a; cursor:pointer }
+#ds-portfolio .ds-pause:focus-visible { outline-offset:-4px; outline-color:var(--orange) }
+@keyframes ds-marquee { to { transform:translateX(-50%) } }
+@media (prefers-reduced-motion:reduce) { #ds-portfolio .ds-track { animation:none } #ds-portfolio .ds-pause { display:none } }
+#ds-portfolio .ds-hero { padding-block:56px 36px }
+#ds-portfolio .ds-hero-grid { display:grid; grid-template-columns:minmax(0,1.6fr) minmax(0,1fr); align-items:end; gap:36px }
+#ds-portfolio .ds-role, #ds-portfolio .ds-time, #ds-portfolio .ds-command, #ds-portfolio .ds-footnote { font:500 11px/1.5 var(--mono); letter-spacing:.015em }
+#ds-portfolio .ds-role { color:var(--rust); display:flex; align-items:center; gap:9px; margin-bottom:16px }
+#ds-portfolio .ds-role::before { content:""; width:8px; height:8px; background:var(--orange); border-radius:50% }
+#ds-portfolio h1 { font:400 clamp(62px,10.9cqi,112px)/.82 var(--serif); letter-spacing:-.035em; }
+#ds-portfolio h1 em { color:var(--rust); display:block; margin-top:7px; padding-bottom:.1em }
+#ds-portfolio .ds-intro { padding:22px 0 6px 23px; border-left:1px solid var(--line); background:radial-gradient(ellipse at bottom left,#edccaa77,transparent 68%) }
+#ds-portfolio .ds-intro > p:first-child { font:400 clamp(27px,4.4cqi,42px)/1.03 var(--serif); max-width:13ch; margin-bottom:16px }
+#ds-portfolio .ds-intro > p:last-child { color:var(--quiet); max-width:32ch }
+#ds-portfolio .ds-actions { display:flex; flex-wrap:wrap; gap:10px; margin-top:28px }
+#ds-portfolio .ds-action { display:inline-flex; min-height:44px; gap:10px; align-items:center; justify-content:center; border:1px solid var(--ink); border-radius:999px; padding:9px 17px; font-size:13px; font-weight:800; background:transparent; color:inherit; cursor:pointer }
+#ds-portfolio .ds-action.ds-main { background:var(--orange); color:#21150f }
+#ds-portfolio .ds-action:hover { box-shadow:2px 2px 0 var(--ink) }
+#ds-portfolio .ds-section { padding-block:33px 36px; scroll-margin-top:14px }
+#ds-portfolio .ds-section h2, #ds-portfolio footer h2 { font:400 clamp(39px,6.7cqi,65px)/1 var(--serif); letter-spacing:-.025em; margin-bottom:25px }
+#ds-portfolio .ds-experience { border-top:1px solid var(--line) }
+#ds-portfolio .ds-jobs { position:relative; list-style:none; padding:0 0 0 24px; margin:0 0 0 7px }
+#ds-portfolio .ds-jobs::before { content:""; position:absolute; width:1px; left:0; top:9px; bottom:6px; background:linear-gradient(var(--rust),#d5a38b) }
+#ds-portfolio .ds-job { position:relative; display:grid; grid-template-columns:minmax(175px,.7fr) minmax(0,1.3fr); gap:6px 18px; border-bottom:1px solid var(--line); padding:0 0 15px; margin-bottom:15px }
+#ds-portfolio .ds-job:last-child { padding-bottom:0; margin-bottom:0; border-bottom:0 }
+#ds-portfolio .ds-job::before { content:""; position:absolute; width:13px; height:13px; border:2px solid var(--rust); border-radius:50%; background:var(--paper); top:2px; left:-30px }
+#ds-portfolio .ds-job:first-child::before { background:var(--orange); box-shadow:0 0 0 3px #ff663e38 }
+#ds-portfolio .ds-time { color:var(--rust); margin-bottom:4px }
+#ds-portfolio .ds-job h3 { font-size:15px; line-height:1.35; font-weight:800 }
+#ds-portfolio .ds-company, #ds-portfolio .ds-job ul { color:var(--quiet); font-size:13px }
+#ds-portfolio .ds-job ul { padding-left:17px; margin:0 }
+#ds-portfolio .ds-job ul li::marker { color:var(--rust) }
+#ds-portfolio .ds-job ul li + li { margin-top:5px }
+#ds-portfolio .ds-education { border-top:1px solid var(--line); margin-top:25px; padding-top:12px }
+#ds-portfolio .ds-education h3 { font-size:15px; font-weight:800 }
+#ds-portfolio .ds-education ul { padding-left:17px; margin:5px 0 0; color:var(--quiet); font-size:13px }
+#ds-portfolio .ds-stack { background:var(--sand); border-block:1px solid var(--line) }
+#ds-portfolio .ds-groups { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px }
+#ds-portfolio .ds-group { background:var(--paper); border:1px solid var(--line); border-radius:12px; padding:14px }
+#ds-portfolio .ds-group h3 { font-size:14px; font-weight:800; line-height:1.35; margin-bottom:10px }
+#ds-portfolio .ds-tags { display:flex; flex-wrap:wrap; gap:5px; list-style:none; margin:0; padding:0 }
+#ds-portfolio .ds-tags li { font-size:12px; background:#eee0cd; color:#48392d; border-radius:5px; padding:3px 7px }
+#ds-portfolio .ds-demo { background:var(--ink); color:var(--paper); border-radius:14px; padding:17px; }
+#ds-portfolio .ds-demo-top { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:13px }
+#ds-portfolio .ds-demo h3 { font-size:16px }
+#ds-portfolio .ds-demo ol { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:7px; margin:0; padding:0; list-style:none }
+#ds-portfolio .ds-demo li { border:1px solid #796c60; border-radius:6px; padding:5px; text-align:center; font:500 11px/1.4 var(--mono); overflow-wrap:anywhere }
+#ds-portfolio .ds-demo [data-state="active"] { background:#f6bd85; color:#211b16 }
+#ds-portfolio .ds-demo [data-state="done"] { background:#c9e3c1; color:#211b16 }
+#ds-portfolio .ds-demo [data-state="failed"] { background:#ff967e; color:#211b16 }
+#ds-portfolio .ds-command { color:#f0d4b8; padding-top:11px; min-height:29px }
+#ds-portfolio .ds-demo .ds-action { border-color:#c6afa0; min-height:36px; font-size:12px; padding:6px 12px }
+#ds-portfolio .ds-demo .ds-action:hover { border-color:var(--orange) }
+#ds-portfolio .ds-demo .ds-action:focus-visible { outline-color:#ffc6a0 }
+#ds-portfolio footer { background:#ecdbc4; border-top:1px solid var(--line); padding:26px 0 22px; scroll-margin-top:8px }
+#ds-portfolio footer h2 { margin:0 }
+#ds-portfolio .ds-contact, #ds-portfolio .ds-footer-row { display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap }
+#ds-portfolio .ds-contact .ds-actions { margin-top:0 }
+#ds-portfolio .ds-footer-row { margin-top:20px; border-top:1px solid #cbb69c; padding-top:13px; color:var(--quiet) }
+@container (max-width:620px) {
+  #ds-portfolio .ds-wrap { width:calc(100% - 36px) }
+  #ds-portfolio .ds-hero { padding-top:39px }
+  #ds-portfolio .ds-hero-grid { grid-template-columns:1fr; gap:13px }
+  #ds-portfolio .ds-intro { padding:12px 0 0; border-left:0; background:none }
+  #ds-portfolio .ds-intro > p:first-child { max-width:none; margin-bottom:6px }
+  #ds-portfolio .ds-intro > p:last-child { max-width:44ch }
+  #ds-portfolio .ds-job { grid-template-columns:1fr }
+  #ds-portfolio .ds-groups { grid-template-columns:1fr }
+  #ds-portfolio .ds-navlinks { padding-right:28px; gap:11px }
+}
+</style>
+</head>
+<body>
+<main id="ds-portfolio" lang="en">
+  <nav class="ds-nav ds-wrap" aria-label="Site navigation">
+    <a class="ds-logo" href="#ds-home" aria-label="Dmytro Savchenko, back to top">DS<span>.dev</span></a>
+    <div class="ds-navlinks">
+      <a href="#ds-work">Experience</a><a href="#ds-stack">Tech Stack</a><a href="#ds-contact">Contact</a>
+    </div>
+  </nav>
 
-<header class="hero">
- <div>
-  <div class="badge"><i></i>Open to remote roles</div>
-  <div class="sun"><h1>Dmytro<br><em>Savchenko</em></h1>
-  <p class="role">Infrastructure Engineer / DevOps Engineer</p>
-  <p class="lead">4.5+ years building Linux infrastructure that stays up. IaC, CI/CD, containers, AWS &amp; GCP and cross-datacenter Disaster Recovery. Try the terminal →</p></div>
-  <div class="btns"><a class="btn pri" href="#contact">Get in touch</a><a class="btn" href="#iac">Play with IaC</a></div>
- </div>
- <div class="term"><div class="tb"><b></b><b></b><b></b><span>interactive shell</span></div>
-  <div class="tt" id="tt"></div>
-  <div class="ti"><span class="pr">❯</span><input id="ti" autocomplete="off" spellcheck="false" placeholder="type a command..." aria-label="terminal input"></div>
-  <div class="hint" id="hint"></div></div>
-</header>
+  <div class="ds-strip">
+    <div class="ds-track" aria-hidden="true">
+      <span>Infrastructure as Code <b>✦</b> Linux <b>✦</b> Cloud &amp; CI/CD <b>✦</b> Disaster Recovery <b>✦</b> Docker Swarm <b>✦</b></span>
+      <span>Infrastructure as Code <b>✦</b> Linux <b>✦</b> Cloud &amp; CI/CD <b>✦</b> Disaster Recovery <b>✦</b> Docker Swarm <b>✦</b></span>
+    </div>
+    <button class="ds-pause" type="button" aria-label="Pause scrolling banner" aria-pressed="false"><span aria-hidden="true">Ⅱ</span></button>
+  </div>
 
-<section id="pipeline" class="rv"><div class="lab">CI/CD</div><h2>From commit to production</h2>
- <p class="sub">A change travels through the same tools I use every day. Run it, break it, or click any stage.</p>
- <div class="card"><div class="plw"><div class="plin"><div class="track"><b id="pf"></b><i id="pp"></i></div><div class="pl" id="pl"></div></div></div>
-  <div class="pllog" id="plog">Press ▶ Run pipeline, or click a stage.</div>
-  <div class="row"><span class="note">Tip: "Break tests" shows a failed pipeline stopping before deploy.</span><span><button class="btn pri" id="prun">▶ Run pipeline</button> <button class="btn" id="pfail">🧪 Break tests</button></span></div></div>
-</section>
+  <header class="ds-hero ds-wrap" id="ds-home">
+    <div class="ds-hero-grid">
+      <div>
+        <div class="ds-role">Infrastructure &amp; DevOps Engineer</div>
+        <h1>Dmytro <em>Savchenko</em></h1>
+      </div>
+      <div class="ds-intro">
+        <p>I build reliable infrastructure.</p>
+        <p>I have over five years of commercial experience running Linux infrastructure, automating deployments, and preparing systems for outages.</p>
+      </div>
+    </div>
+    <div class="ds-actions">
+      <a class="ds-action ds-main" href="#ds-work">View Experience <span aria-hidden="true">↓</span></a>
+      <a class="ds-action" href="#ds-sandbox">DevOps Sandbox <span aria-hidden="true">↘</span></a>
+    </div>
+  </header>
 
-<section id="iac" class="rv"><div class="lab">Infrastructure as Code</div><h2>One goal, four tools</h2>
- <p class="sub">The same task — "web server with nginx" — in each config-management / IaC tool. Pick one and hit Run.</p>
- <div class="card"><div class="tabs" id="itabs"></div>
-  <div class="two"><pre id="icode"></pre><div class="out" id="iout">Press ▶ Run</div></div>
-  <div class="row"><span class="note" id="inote"></span><button class="btn pri" id="irun">▶ Run</button></div></div>
-</section>
+  <section class="ds-experience ds-section ds-wrap" id="ds-work" aria-labelledby="ds-work-title">
+    <h2 id="ds-work-title">Work Experience</h2>
+    <ol class="ds-jobs">
+      <li class="ds-job">
+        <div><div class="ds-time">Sep 2025 – Oct 2026</div><h3>DevOps Engineer</h3><p class="ds-company">Requestum · Cherkasy, Ukraine</p></div>
+        <ul>
+          <li>Provisioned AWS and Azure infrastructure with Terraform and Ansible, applying tagging standards, security hardening, and high-availability practices.</li>
+          <li>Built release pipelines in Jenkins, GitLab CI/CD, and GitHub Actions to produce versioned artifacts and support fast rollbacks.</li>
+          <li>Designed and tested disaster recovery across two data centers, with automated database replication and VM synchronization.</li>
+          <li>Configured Nginx and HAProxy for reverse proxying, load balancing, and TLS termination. Protected public workloads with Cloudflare WAF and CDN rules.</li>
+          <li>Automated configuration and routine operations with Ansible, Python, and Bash. Managed Docker Swarm secrets with Ansible Vault.</li>
+          <li>Maintained centralized monitoring and alerting with CloudWatch, Prometheus, Grafana, and ELK. Used Claude Code to support incident diagnosis, scripting, and runbook development.</li>
+        </ul>
+      </li>
+      <li class="ds-job">
+        <div><div class="ds-time">Jan 2023 – Oct 2025</div><h3>System Administrator</h3><p class="ds-company">Tucha Cloud Solutions Provider · Remote</p></div>
+        <ul>
+          <li>Administered production Linux and AWS/GCP environments, including KVM virtual machines and LXC containers on Proxmox.</li>
+          <li>Provisioned EC2, VPC networking, IAM, security groups, S3, and CloudWatch with Terraform.</li>
+          <li>Supported Jenkins pipelines and managed workloads with Docker, Docker Compose, and Kubernetes.</li>
+          <li>Tuned Nginx, Apache, and HAProxy and automated Cloudflare DNS and CDN configuration for high-traffic web projects.</li>
+          <li>Managed MySQL/MariaDB, PostgreSQL, and Redis, including database replication, automated backups, and disaster recovery restore tests.</li>
+          <li>Implemented monitoring, alerting, and centralized logging with Prometheus, Grafana, Zabbix, ELK, and CloudWatch.</li>
+        </ul>
+      </li>
+      <li class="ds-job">
+        <div><div class="ds-time">Jul 2018 – Feb 2022</div><h3>System Administrator</h3><p class="ds-company">Merefa Central District Hospital · On-site</p></div>
+        <ul>
+          <li>Administered Linux servers, routing, DNS, and iptables firewalls to keep internal hospital services available.</li>
+          <li>Implemented access controls for sensitive medical data, automated server backups, and investigated incidents to identify root causes.</li>
+        </ul>
+      </li>
+    </ol>
+    <div class="ds-education">
+      <h3>Education &amp; Training</h3>
+      <ul>
+        <li>BA in Telecommunications · National Aviation University</li>
+        <li>Linux &amp; Network Administration Certification · PortaOne Education Center, Nov 2022</li>
+      </ul>
+    </div>
+  </section>
 
-<section id="cloud" class="rv"><div class="lab">Cloud</div><h2>AWS &amp; GCP</h2>
- <p class="sub">Switch provider and harden the storage bucket: flip the settings and watch the security score.</p>
- <div class="card"><div class="tabs" id="ctabs"></div><div class="res" id="cres"></div>
-  <div class="two"><div><b id="bname"></b><div id="tgs"></div></div>
-   <div><div class="note">Bucket security score</div><div class="score" id="sc">0%</div><div class="bar"><i id="sb"></i></div><div class="note" id="sm"></div></div></div></div>
-</section>
+  <section class="ds-stack ds-section" id="ds-stack" aria-labelledby="ds-stack-title">
+    <div class="ds-wrap">
+      <h2 id="ds-stack-title">Tech Stack</h2>
+      <div class="ds-groups">
+        <article class="ds-group"><h3>Cloud &amp; IaC</h3><ul class="ds-tags"><li>AWS</li><li>GCP</li><li>Azure</li><li>Terraform</li><li>Ansible</li></ul></article>
+        <article class="ds-group"><h3>Containers &amp; CI/CD</h3><ul class="ds-tags"><li>Docker</li><li>Docker Swarm</li><li>Kubernetes</li><li>Jenkins</li><li>GitLab CI/CD</li><li>GitHub Actions</li></ul></article>
+        <article class="ds-group"><h3>Monitoring</h3><ul class="ds-tags"><li>Prometheus</li><li>Grafana</li><li>Zabbix</li><li>ELK</li></ul></article>
+      </div>
+    </div>
+  </section>
 
-<section id="dr" class="rv"><div class="lab">Disaster Recovery</div><h2>Cross-DC failover</h2>
- <p class="sub">I designed and tested a two-datacenter DR plan. Break a DC and see traffic move.</p>
- <div class="card"><div class="dr"><div class="dc" id="d1"><b>DC-1</b><small>primary · DB master</small><span id="s1">● serving traffic</span></div>
-  <div><div class="users">👥</div><div class="flow" id="fl"></div></div>
-  <div class="dc" id="d2"><b>DC-2</b><small>standby · DB replica</small><span id="s2">● replicating</span></div></div>
-  <div class="row"><span class="note" id="dlog">All systems healthy.</span><span><button class="btn" id="kill">💥 Kill DC-1</button> <button class="btn" id="heal">♻ Restore</button></span></div></div>
-</section>
+  <section class="ds-section ds-wrap" id="ds-sandbox" aria-labelledby="ds-sandbox-title">
+    <h2 id="ds-sandbox-title">DevOps Sandbox</h2>
+    <div class="ds-demo">
+      <div class="ds-demo-top">
+        <h3>CI/CD Simulation</h3>
+        <div><button class="ds-action ds-main" type="button" data-run="success">Run Pipeline</button> <button class="ds-action" type="button" data-run="failure">Fail Tests</button></div>
+      </div>
+      <ol aria-label="CI/CD stages"><li>Commit</li><li>Tests</li><li>Build</li><li>Deploy</li></ol>
+      <p class="ds-command" aria-live="polite">› Ready to run</p>
+    </div>
+    <div class="ds-actions">
+      <a class="ds-action" href="https://github.com/dsavchenko-dev/devops-practice/tree/main/ansible">Ansible Playbooks ↗</a>
+      <a class="ds-action" href="https://github.com/dsavchenko-dev/devops-practice">View Repository ↗</a>
+    </div>
+  </section>
 
-<section id="skills" class="rv"><div class="lab">Skills</div><h2>Toolbox</h2>
- <div class="g3">
-  <div class="card"><h3>☁️ Cloud &amp; IaC</h3><div class="tags"><span class="tag">AWS</span><span class="tag">GCP</span><span class="tag">S3 / GCS</span><span class="tag">Terraform</span><span class="tag">Ansible</span><span class="tag">Puppet</span><span class="tag">Chef</span><span class="tag">Cloudflare</span></div></div>
-  <div class="card"><h3>🐳 Containers &amp; CI/CD</h3><div class="tags"><span class="tag">Docker</span><span class="tag">Docker Swarm</span><span class="tag">GitHub Actions</span><span class="tag">Git</span><span class="tag">Ansible Vault</span></div></div>
-  <div class="card"><h3>🌐 OS &amp; Network</h3><div class="tags"><span class="tag">Linux</span><span class="tag">TCP/IP</span><span class="tag">IPTables</span><span class="tag">WireGuard</span><span class="tag">IPsec</span><span class="tag">pfSense</span><span class="tag">SSL/TLS</span></div></div>
-  <div class="card"><h3>🔀 Web &amp; DB</h3><div class="tags"><span class="tag">Nginx</span><span class="tag">HAProxy</span><span class="tag">Apache</span><span class="tag">MariaDB</span><span class="tag">PostgreSQL</span><span class="tag">Redis</span></div></div>
-  <div class="card"><h3>📊 Monitoring</h3><div class="tags"><span class="tag">Prometheus</span><span class="tag">Grafana</span><span class="tag">Zabbix</span><span class="tag">Nagios</span><span class="tag">ELK</span></div></div>
-  <div class="card"><h3>✉️ Email &amp; AI</h3><div class="tags"><span class="tag">Postfix</span><span class="tag">Dovecot</span><span class="tag">Zimbra</span><span class="tag">SPF/DKIM/DMARC</span><span class="tag">Claude Code</span></div></div>
- </div>
-</section>
+  <footer id="ds-contact">
+    <div class="ds-wrap">
+      <div class="ds-contact">
+        <h2>Get in Touch</h2>
+        <div class="ds-actions">
+          <a class="ds-action ds-main" href="https://www.linkedin.com/in/dmytro-savchenko-devops" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+          <a class="ds-action" href="https://github.com/dsavchenko-dev" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+        </div>
+      </div>
+      <div class="ds-footer-row ds-footnote"><span>© 2026 Dmytro Savchenko</span><span>Made with ☕ and lots of YAML</span></div>
+    </div>
+  </footer>
+</main>
 
-<section id="exp" class="rv"><div class="lab">Experience</div><h2>Where I've worked</h2>
- <div class="card job"><div class="w">Sep 2025 – Oct 2026 · Cherkasy, Ukraine</div><h3>DevOps Engineer · Requestum</h3><ul>
-  <li>Production Linux and AWS/GCP environments with high availability and fast failovers.</li>
-  <li>Cross-DC Disaster Recovery across two data centers, with automated DB replication and VM sync.</li>
-  <li>Ansible Vault secrets management for Docker Swarm; IaC with Ansible playbooks.</li>
-  <li>pfSense perimeters, VPN migration to WireGuard, HAProxy (SSL, LB) and Cloudflare rules.</li>
-  <li>AI agent tools (Claude Code) for faster troubleshooting; runbooks and network topologies.</li></ul></div>
- <div class="card job"><div class="w">Jan 2023 – Oct 2025 · Kyiv, Ukraine (Remote)</div><h3>System Administrator · Tucha Cloud Solutions Provider</h3><ul>
-  <li>Proxmox virtualization (KVM/LXC); Nginx/HAProxy; MariaDB master-replica, PostgreSQL, Redis.</li>
-  <li>Email infrastructure (Postfix, Dovecot, Zimbra) and monitoring (Prometheus, Grafana, Zabbix, ELK).</li></ul></div>
- <div class="card job"><div class="w">Jul 2018 – Feb 2022 · Ukraine (On-site)</div><h3>System Administrator · Merefa Central District Hospital</h3><ul>
-  <li>Hospital networks, routers, switches, firewalls; security policies for sensitive medical data.</li></ul></div>
- <p class="edu">🎓 BA Telecommunications — National Aviation University · Linux &amp; Network Administration — PortaOne, 2022</p>
-</section>
-
-<section id="projects" class="rv"><div class="lab">Projects</div><h2>My DevOps sandbox</h2>
- <div class="g3">
-  <a class="card proj" href="https://github.com/dsavchenko-dev/devops-practice/tree/main/ansible" target="_blank" rel="noopener"><h3>Ansible playbooks</h3> <span class="st">In progress</span><p>Hardening, sshd drop-in config with validation, journald limits and more.</p><span class="go">Browse code →</span></a>
-  <a class="card proj" href="https://github.com/dsavchenko-dev/devops-practice/tree/main/.github/workflows" target="_blank" rel="noopener"><h3>CI/CD: GitHub Actions</h3> <span class="st">Live</span><p>This site is deployed to GitHub Pages by a workflow on every push.</p><span class="go">See workflow →</span></a>
-  <a class="card proj" href="https://github.com/dsavchenko-dev/devops-practice" target="_blank" rel="noopener"><h3>Full repository</h3> <span class="st">Open</span><p>Every commit shows what I am learning and building.</p><span class="go">Open GitHub →</span></a>
- </div>
-</section>
-
-<section id="contact" class="rv"><div class="lab">Contact</div><h2>Let's work together</h2>
- <div class="btns"><a class="btn pri" href="mailto:savchenkod19@gmail.com">✉️ savchenkod19@gmail.com</a><a class="btn" href="https://www.linkedin.com/in/dmytro-savchenko-devops" target="_blank" rel="noopener">LinkedIn</a><a class="btn" href="https://github.com/dsavchenko-dev" target="_blank" rel="noopener">GitHub</a></div>
- <p class="note" style="margin-top:18px">Based in Cherkasy, Ukraine 🇺🇦</p>
-</section>
-<footer>© <span id="yr"></span> Dmytro Savchenko · Deployed with GitHub Actions</footer>
-</div>
 <script>
-var $=function(i){return document.getElementById(i)};
-// ---- terminal
-var tt=$("tt"),ti=$("ti");
-function pr(t,c){var d=document.createElement("div");if(c)d.className=c;d.textContent=t;tt.appendChild(d);tt.scrollTop=tt.scrollHeight}
-var CMD={
-help:"Commands: whoami, skills, aws s3 ls, gcloud storage ls, terraform plan, ansible-playbook site.yml, uptime, contact, clear",
-whoami:"dmytro — infrastructure & devops engineer, Cherkasy UA",
-skills:"linux · aws · gcp · terraform · ansible · puppet · chef · docker swarm · ci/cd · pfsense · wireguard",
-"aws s3 ls":"2025-03-01  dmytro-backups\n2025-05-12  dmytro-tf-state\n2025-09-30  dmytro-static-site",
-"gcloud storage ls":"gs://dmytro-dr-snapshots/\ngs://dmytro-logs-archive/",
-"terraform plan":"Plan: 3 to add, 0 to change, 0 to destroy.\n  + aws_s3_bucket.site\n  + aws_instance.web\n  + google_storage_bucket.dr",
-"ansible-playbook site.yml":"PLAY RECAP ********************\nweb1 : ok=24 changed=3 failed=0",
-uptime:"up 412 days, load average: 0.08, 0.11, 0.09",
-contact:"savchenkod19@gmail.com"};
-["help","whoami","terraform plan","aws s3 ls","ansible-playbook site.yml"].forEach(function(c){var b=document.createElement("button");b.textContent=c;b.onclick=function(){run(c)};$("hint").appendChild(b)});
-function run(v){v=v.trim();pr("❯ "+v,"pr");if(!v)return;if(v==="clear"){tt.innerHTML="";return}
- pr(CMD[v]||"command not found: "+v+" (try help)",CMD[v]?"ok":"er")}
-ti.addEventListener("keydown",function(e){if(e.key==="Enter"){run(ti.value);ti.value=""}});
-pr("Welcome. Type help or click a command below.","dm");
-// ---- IaC tabs
-var IAC={
-Terraform:{n:"Declarative · provisions cloud resources",c:'<span class="k">resource</span> "aws_instance" "web" {\n  ami           = "ami-0abc123"\n  instance_type = "t3.micro"\n  user_data     = file("nginx.sh")\n}\n<span class="k">resource</span> "aws_s3_bucket" "site" {\n  bucket = "dmytro-static-site"\n}',o:"$ terraform apply\naws_s3_bucket.site: Creating...\naws_instance.web: Creating...\naws_instance.web: Creation complete\n\nApply complete! 2 added, 0 changed, 0 destroyed."},
-Ansible:{n:"Agentless · SSH + YAML playbooks",c:'<span class="c">- hosts: web</span>\n  become: true\n  tasks:\n    - name: Install nginx\n      <span class="k">ansible.builtin.apt:</span>\n        name: nginx\n        state: present\n    - name: Start nginx\n      <span class="k">ansible.builtin.service:</span>\n        name: nginx\n        state: started',o:"$ ansible-playbook site.yml\nTASK [Install nginx] ***\nchanged: [web1]\nTASK [Start nginx] ***\nok: [web1]\n\nPLAY RECAP: ok=3 changed=1 failed=0"},
-Puppet:{n:"Declarative · agent/master, Puppet DSL",c:'<span class="k">package</span> { "nginx":\n  ensure => installed,\n}\n<span class="k">service</span> { "nginx":\n  ensure  => running,\n  enable  => true,\n  require => Package["nginx"],\n}',o:"$ puppet agent -t\nInfo: Applying configuration\nNotice: /Stage[main]/Package[nginx]/ensure: created\nNotice: Service[nginx]/ensure: running\nNotice: Applied catalog in 4.2 seconds"},
-Chef:{n:"Imperative-ish · Ruby recipes",c:'<span class="k">package</span> "nginx" do\n  action :install\nend\n\n<span class="k">service</span> "nginx" do\n  action [:enable, :start]\nend',o:"$ chef-client\nRecipe: web::default\n  * apt_package[nginx] action install\n    - install version 1.24\n  * service[nginx] action start\n\nChef Client finished, 2/2 resources updated"}};
-var ik="Terraform";
-function iset(k){ik=k;$("icode").innerHTML=IAC[k].c;$("inote").textContent=IAC[k].n;$("iout").textContent="Press ▶ Run";
- [].forEach.call($("itabs").children,function(b){b.className="tab"+(b.textContent===k?" on":"")})}
-Object.keys(IAC).forEach(function(k){var b=document.createElement("button");b.className="tab";b.textContent=k;b.onclick=function(){iset(k)};$("itabs").appendChild(b)});
-$("irun").onclick=function(){var l=IAC[ik].o.split("\n"),i=0,o=$("iout");o.textContent="";var t=setInterval(function(){o.textContent+=l[i++]+"\n";if(i>=l.length)clearInterval(t)},320)};
-iset("Terraform");
-// ---- cloud
-var CL={AWS:{b:"s3://dmytro-backups",t:["Versioning","Encryption (SSE-KMS)","Block Public Access","Access logging"],r:[["🪣","S3","object storage"],["🖥️","EC2","virtual servers"],["🔐","IAM","roles & policies"],["🌍","CloudFront","CDN"],["🗄️","RDS","managed DB"],["🕸️","VPC","private network"]]},
-GCP:{b:"gs://dmytro-dr-snapshots",t:["Object versioning","CMEK encryption","Public access prevention","Audit logging"],r:[["🪣","Cloud Storage","buckets"],["🖥️","Compute Engine","VMs"],["🔐","IAM","roles & policies"],["🌍","Cloud CDN","edge cache"],["🗄️","Cloud SQL","managed DB"],["🕸️","VPC","private network"]]}};
-var cp="AWS",st=[0,0,0,0];
-function cdraw(){var d=CL[cp];$("bname").textContent=d.b;
- [].forEach.call($("ctabs").children,function(b){b.className="tab"+(b.textContent===cp?" on":"")});
- $("cres").innerHTML=d.r.map(function(r){return '<div class="rc"><span class="ic">'+r[0]+'</span><b>'+r[1]+'</b><span>'+r[2]+'</span></div>'}).join("");
- $("tgs").innerHTML="";d.t.forEach(function(n,i){var r=document.createElement("div");r.className="tg";r.innerHTML="<span>"+n+'</span><button class="sw'+(st[i]?" on":"")+'" aria-label="'+n+'"></button>';
-  r.lastChild.onclick=function(){st[i]=st[i]?0:1;cdraw()};$("tgs").appendChild(r)});
- var s=st.reduce(function(a,b){return a+b},0)*25;$("sc").textContent=s+"%";$("sb").style.width=s+"%";$("sb").style.background=s<50?"#ef4444":s<100?"#f59e0b":"#10b981";
- $("sm").textContent=s<50?"Exposed — fix this.":s<100?"Getting better.":"Hardened ✔"}
-Object.keys(CL).forEach(function(k){var b=document.createElement("button");b.className="tab";b.textContent=k;b.onclick=function(){cp=k;st=[0,0,0,0];cdraw()};$("ctabs").appendChild(b)});cdraw();
-// ---- DR
-function dr(dead){$("d1").className="dc"+(dead?" dead":"");$("s1").textContent=dead?"✖ down":"● serving traffic";
- $("s2").textContent=dead?"▲ promoted to master, serving":"● replicating";$("d2").style.transform=dead?"scale(1.04)":"";
- $("dlog").textContent=dead?"DC-1 down → DB replica promoted, traffic switched to DC-2. Zero manual steps.":"All systems healthy.";
- $("fl").style.transform=dead?"scaleX(-1)":""}
-$("kill").onclick=function(){dr(1)};$("heal").onclick=function(){dr(0)};
+(() => {
+  const portfolio = document.getElementById("ds-portfolio");
+  const strip = portfolio.querySelector(".ds-strip");
+  const pause = strip.querySelector("button");
+  pause.addEventListener("click", () => {
+    const paused = strip.toggleAttribute("data-paused");
+    pause.setAttribute("aria-pressed", String(paused));
+    pause.setAttribute("aria-label", paused ? "Resume scrolling banner" : "Pause scrolling banner");
+    pause.firstElementChild.textContent = paused ? "▶" : "Ⅱ";
+  });
 
-// ---- pipeline
-var PL=[["🌿","Git","push to main","git push → webhook fires, pipeline starts."],["⚙️","Actions","lint & test","GitHub Actions runs linters and tests on every push."],["🐳","Docker","build image","Image built, tagged and pushed to the registry."],["🏗️","Terraform","plan & apply","Terraform plans and creates cloud resources (buckets, VMs, networks)."],["📜","Ansible","configure","Ansible playbooks configure servers, secrets via Vault."],["☁️","AWS / GCP","deploy","Docker Swarm rolls out the new version, zero downtime."],["📈","Prometheus","monitor","Prometheus + Grafana watch metrics and alert on problems."]];
-var pt=null,pbusy=false;
-function pdraw(pos,bad){var el=$("pl").children;for(var i=0;i<el.length;i++)el[i].className="stg"+(bad&&i===pos?" bad":i<pos?" done":i===pos?" on":"");
- var p=pos<0?0:(pos+.5)/7*100;$("pp").style.left=p+"%";$("pf").style.width=p+"%";$("pp").style.background=bad?"#ef4444":""}
-PL.forEach(function(x,i){var b=document.createElement("button");b.className="stg";b.innerHTML='<span class="ic">'+x[0]+'</span><b>'+x[1]+'</b><small>'+x[2]+'</small>';
- b.onclick=function(){if(pbusy)return;pdraw(i);$("plog").textContent=x[1]+" — "+x[3]}; $("pl").appendChild(b)});
-function prun(fail){if(pbusy)return;pbusy=true;var i=-1;$("plog").textContent="";pdraw(-1);
- pt=setInterval(function(){i++;if(i>=PL.length){clearInterval(pt);pbusy=false;pdraw(PL.length);$("plog").textContent+="\n✔ Release live. All checks green.";return}
-  if(fail&&i===1){clearInterval(pt);pbusy=false;pdraw(1,1);$("plog").textContent+="✖ Tests failed → pipeline stopped. Nothing was deployed, production is safe.";return}
-  pdraw(i);$("plog").textContent+="▸ "+PL[i][1]+": "+PL[i][3]+"\n"},1000)}
-$("prun").onclick=function(){prun(0)};$("pfail").onclick=function(){prun(1)};pdraw(-1);
-// ---- reveal
-var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{threshold:.1});
-document.querySelectorAll(".rv").forEach(function(e){io.observe(e)});$("yr").textContent=new Date().getFullYear();
+  const steps = [...portfolio.querySelectorAll(".ds-demo li")];
+  const log = portfolio.querySelector(".ds-command");
+  const messages = ["Received changes from Git.", "Running tests.", "Building the Docker image.", "Updating the service."];
+  let timer;
+
+  function runPipeline(event) {
+    const shouldFail = event.currentTarget.dataset.run === "failure";
+    clearTimeout(timer);
+    steps.forEach(step => step.removeAttribute("data-state"));
+
+    function advance(index) {
+      const step = steps[index];
+      step.dataset.state = "active";
+      log.textContent = "› " + messages[index];
+      timer = setTimeout(() => {
+        if (index === 1 && shouldFail) {
+          step.dataset.state = "failed";
+          log.textContent = "✕ Tests failed. Deployment stopped.";
+          return;
+        }
+        step.dataset.state = "done";
+        if (index + 1 === steps.length) {
+          log.textContent = "✓ New version deployed successfully.";
+          return;
+        }
+        advance(index + 1);
+      }, 480);
+    }
+
+    advance(0);
+  }
+
+  portfolio.querySelectorAll("[data-run]").forEach(button => button.addEventListener("click", runPipeline));
+})();
 </script>
-<script src="./devops-background.js" defer></script>
 </body>
 </html>
