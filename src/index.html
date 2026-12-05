@@ -9,7 +9,7 @@
 <style>
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap');
 #ds-portfolio {
-  --paper:#f6efe3; --ink:#211b16; --quiet:#5f5146; --orange:#ff663e; --rust:#a5371e;
+  --paper:#f6efe3; --ink:#211b16; --quiet:#5f5146; --orange:#ff663e; --rust:#a5371e; --yellow:#ffda2e; --graphite:#37383c; --headline-orange:#cf3d19;
   --line:#d9cbb9; --sand:#efe2d1; --mono:"JetBrains Mono", monospace; --serif:"Instrument Serif",Georgia,serif;
   color-scheme:light; container-type:inline-size; background:var(--paper); color:var(--ink);
   font:400 15px/1.6 "DM Sans",system-ui,sans-serif; text-align:left;
@@ -30,19 +30,45 @@
 #ds-portfolio .ds-track { display:flex; width:max-content; animation:ds-marquee 35s linear infinite }
 #ds-portfolio .ds-track span { flex:none; display:flex; align-items:center; gap:22px; padding-right:22px; white-space:nowrap; font:italic 23px/1.4 var(--serif) }
 #ds-portfolio .ds-track b { color:var(--orange); font:400 17px/1 var(--mono) }
-#ds-portfolio .ds-strip:hover .ds-track, #ds-portfolio .ds-strip[data-paused] .ds-track { animation-play-state:paused }
+#ds-portfolio .ds-strip:hover .ds-track, #ds-portfolio[data-paused] .ds-track { animation-play-state:paused }
 #ds-portfolio .ds-pause { position:absolute; inset:0 0 0 auto; width:46px; color:var(--paper); background:var(--ink); border:0; border-left:1px solid #63564a; cursor:pointer }
 #ds-portfolio .ds-pause:focus-visible { outline-offset:-4px; outline-color:var(--orange) }
 @keyframes ds-marquee { to { transform:translateX(-50%) } }
 @media (prefers-reduced-motion:reduce) { #ds-portfolio .ds-track { animation:none } #ds-portfolio .ds-pause { display:none } }
-#ds-portfolio .ds-hero { padding-block:56px 36px }
-#ds-portfolio .ds-hero-grid { display:grid; grid-template-columns:minmax(0,1.6fr) minmax(0,1fr); align-items:end; gap:36px }
-#ds-portfolio .ds-role, #ds-portfolio .ds-time, #ds-portfolio .ds-command, #ds-portfolio .ds-footnote { font:500 11px/1.5 var(--mono); letter-spacing:.015em }
-#ds-portfolio .ds-role { color:var(--rust); display:flex; align-items:center; gap:9px; margin-bottom:16px }
-#ds-portfolio .ds-role::before { content:""; width:8px; height:8px; background:var(--orange); border-radius:50% }
-#ds-portfolio h1 { font:400 clamp(62px,10.9cqi,112px)/.82 var(--serif); letter-spacing:-.035em; }
-#ds-portfolio h1 em { color:var(--rust); display:block; margin-top:7px; padding-bottom:.1em }
-#ds-portfolio .ds-intro { padding:22px 0 6px 23px; border-left:1px solid var(--line); background:radial-gradient(ellipse at bottom left,#edccaa77,transparent 68%) }
+#ds-portfolio .ds-hero { position:relative; padding-block:52px 36px }
+#ds-portfolio .ds-hero-grid { display:grid; grid-template-columns:minmax(0,1.8fr) minmax(0,1fr); align-items:end; gap:28px }
+#ds-portfolio .ds-time, #ds-portfolio .ds-command, #ds-portfolio .ds-footnote { font:500 11px/1.5 var(--mono); letter-spacing:.015em }
+#ds-portfolio .ds-availability {
+  display:inline-flex; align-items:center; gap:8px;
+  color:var(--ink); background:var(--yellow); border:2px solid var(--ink); border-radius:999px;
+  box-shadow:3px 3px 0 var(--ink); padding:5px 12px; margin-bottom:16px;
+  font:800 11px/1.35 "DM Sans",system-ui,sans-serif; letter-spacing:.11em; text-transform:uppercase;
+}
+#ds-portfolio .ds-availability::before { content:""; flex:none; width:7px; height:7px; border-radius:50%; background:var(--headline-orange) }
+#ds-portfolio h1 { color:var(--graphite); font:800 clamp(44px,9.2cqi,108px)/.93 "DM Sans",system-ui,sans-serif; letter-spacing:-.075em }
+#ds-portfolio .ds-hero-line { display:block }
+#ds-portfolio .ds-name {
+  display:inline-block; margin-block:.015em .06em; padding-inline:.02em;
+  background:linear-gradient(transparent 73%,var(--yellow) 73% 94%,transparent 94%);
+}
+#ds-portfolio .ds-hero-title { font-size:.75em; line-height:1; letter-spacing:-.055em }
+#ds-portfolio .ds-hero-title em { font:italic 400 1.36em/.86 var(--serif); letter-spacing:-.025em; color:var(--headline-orange) }
+#ds-portfolio .ds-hire {
+  position:absolute; inset-block-start:48px; inset-inline-end:5px; z-index:2;
+  display:grid; place-items:center; align-content:center; text-align:center;
+  width:88px; aspect-ratio:1; border:2px solid var(--ink); border-radius:50%;
+  box-shadow:4px 4px 0 var(--ink); background:var(--orange); color:var(--ink);
+  rotate:-12deg; animation:ds-hire-spin 16s linear infinite;
+  font:800 13px/.98 "DM Sans",system-ui,sans-serif; letter-spacing:.055em; text-transform:uppercase;
+}
+#ds-portfolio .ds-hire span { font-size:16px; margin-top:5px }
+#ds-portfolio .ds-hire:is(:hover,:focus-visible), #ds-portfolio[data-paused] .ds-hire { animation-play-state:paused }
+@keyframes ds-hire-spin { to { rotate:348deg } }
+@media (min-width:1160px) {
+  #ds-portfolio .ds-hire { position:fixed; inset-block-start:auto; inset-block-end:24px; inset-inline-end:22px }
+}
+@media (prefers-reduced-motion:reduce) { #ds-portfolio .ds-hire { animation:none } }
+#ds-portfolio .ds-intro { padding:98px 0 6px 23px; border-left:1px solid var(--line); background:radial-gradient(ellipse at bottom left,#edccaa77,transparent 68%) }
 #ds-portfolio .ds-intro > p:first-child { font:400 clamp(27px,4.4cqi,42px)/1.03 var(--serif); max-width:13ch; margin-bottom:16px }
 #ds-portfolio .ds-intro > p:last-child { color:var(--quiet); max-width:32ch }
 #ds-portfolio .ds-actions { display:flex; flex-wrap:wrap; gap:10px; margin-top:28px }
@@ -92,7 +118,9 @@
 #ds-portfolio .ds-footer-row { margin-top:20px; border-top:1px solid #cbb69c; padding-top:13px; color:var(--quiet) }
 @container (max-width:620px) {
   #ds-portfolio .ds-wrap { width:calc(100% - 36px) }
-  #ds-portfolio .ds-hero { padding-top:39px }
+  #ds-portfolio .ds-hero { padding-top:43px }
+  #ds-portfolio .ds-hire { inset-block-start:36px; inset-inline-end:3px; width:58px; font-size:10px; box-shadow:3px 3px 0 var(--ink) }
+  #ds-portfolio .ds-hire span { margin-top:3px; font-size:12px }
   #ds-portfolio .ds-hero-grid { grid-template-columns:1fr; gap:13px }
   #ds-portfolio .ds-intro { padding:12px 0 0; border-left:0; background:none }
   #ds-portfolio .ds-intro > p:first-child { max-width:none; margin-bottom:6px }
@@ -117,20 +145,27 @@
       <span>Infrastructure as Code <b>✦</b> Linux <b>✦</b> Cloud &amp; CI/CD <b>✦</b> Disaster Recovery <b>✦</b> Docker Swarm <b>✦</b></span>
       <span>Infrastructure as Code <b>✦</b> Linux <b>✦</b> Cloud &amp; CI/CD <b>✦</b> Disaster Recovery <b>✦</b> Docker Swarm <b>✦</b></span>
     </div>
-    <button class="ds-pause" type="button" aria-label="Pause scrolling banner" aria-pressed="false"><span aria-hidden="true">Ⅱ</span></button>
+    <button class="ds-pause" type="button" aria-label="Pause animations" aria-pressed="false"><span aria-hidden="true">Ⅱ</span></button>
   </div>
 
   <header class="ds-hero ds-wrap" id="ds-home">
     <div class="ds-hero-grid">
       <div>
-        <div class="ds-role">Infrastructure &amp; DevOps Engineer</div>
-        <h1>Dmytro <em>Savchenko</em></h1>
+        <div class="ds-availability">Open to Work</div>
+        <h1>
+          <span class="ds-hero-line">Hi, I’m</span>
+          <span class="ds-hero-line"><span class="ds-name">Dmytro</span></span>
+          <span class="ds-hero-line ds-hero-title"><em>DevOps</em> Engineer.</span>
+        </h1>
       </div>
       <div class="ds-intro">
         <p>I build reliable infrastructure.</p>
         <p>I have over five years of commercial experience running Linux infrastructure, automating deployments, and preparing systems for outages.</p>
       </div>
     </div>
+    <a class="ds-hire" href="#ds-contact" aria-label="Hire me, go to contact">
+      Hire<br>Me <span aria-hidden="true">✦</span>
+    </a>
     <div class="ds-actions">
       <a class="ds-action ds-main" href="#ds-work">View Experience <span aria-hidden="true">↓</span></a>
       <a class="ds-action" href="#ds-sandbox">DevOps Sandbox <span aria-hidden="true">↘</span></a>
@@ -226,9 +261,9 @@
   const strip = portfolio.querySelector(".ds-strip");
   const pause = strip.querySelector("button");
   pause.addEventListener("click", () => {
-    const paused = strip.toggleAttribute("data-paused");
+    const paused = portfolio.toggleAttribute("data-paused");
     pause.setAttribute("aria-pressed", String(paused));
-    pause.setAttribute("aria-label", paused ? "Resume scrolling banner" : "Pause scrolling banner");
+    pause.setAttribute("aria-label", paused ? "Resume animations" : "Pause animations");
     pause.firstElementChild.textContent = paused ? "▶" : "Ⅱ";
   });
 
