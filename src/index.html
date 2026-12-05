@@ -115,6 +115,8 @@
 #ds-portfolio footer h2 { margin:0 }
 #ds-portfolio .ds-contact, #ds-portfolio .ds-footer-row { display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap }
 #ds-portfolio .ds-contact .ds-actions { margin-top:0 }
+#ds-portfolio .ds-email { display:inline-block; margin-top:7px; color:var(--rust); font-weight:700; text-decoration:underline; text-underline-offset:4px }
+#ds-portfolio .ds-email:hover { color:var(--ink) }
 #ds-portfolio .ds-footer-row { margin-top:20px; border-top:1px solid #cbb69c; padding-top:13px; color:var(--quiet) }
 @container (max-width:620px) {
   #ds-portfolio .ds-wrap { width:calc(100% - 36px) }
@@ -244,7 +246,10 @@
   <footer id="ds-contact">
     <div class="ds-wrap">
       <div class="ds-contact">
-        <h2>Get in Touch</h2>
+        <div>
+          <h2>Get in Touch</h2>
+          <a class="ds-email" href="mailto:savchenkod19@gmail.com">savchenkod19@gmail.com</a>
+        </div>
         <div class="ds-actions">
           <a class="ds-action ds-main" href="https://www.linkedin.com/in/dmytro-savchenko-devops" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
           <a class="ds-action" href="https://github.com/dsavchenko-dev" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
